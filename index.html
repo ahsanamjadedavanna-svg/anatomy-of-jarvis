@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside the Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <span class="logo name"></span>
+    <a href="#what">What is it</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#break">Break it</a>
+    <a href="#teach">Teach it</a>
+    <a href="#modern">Modern</a>
+    <a href="#challenge">Challenges</a>
+  </nav>
+
+  <header class="hero">
+    <canvas id="orb"></canvas>
+    <h1 class="name"></h1>
+    <p class="sub">Move your mouse over the orb. Click it. Then scroll to see how an assistant really works.</p>
+    <div class="hint">&#8595; scroll</div>
+  </header>
+
+  <section id="what" class="reveal">
+    <h2>What is a <span class="name"></span>-style assistant?</h2>
+    <p class="lead">An assistant is software that takes what you say and turns it into an action. Here is how that idea looks in three places.</p>
+    <div class="cards">
+      <div class="card">
+        
+        <h3>In the films</h3>
+        <p>A fictional AI that talks like a person, understands context, and controls a suit and a house. It is a story, not a real product.</p>
+      </div>
+      <div class="card">
+        
+        <h3>In real life</h3>
+        <p>Phones and smart speakers listen, turn speech into text, work out what you want, run an action and reply.</p>
+      </div>
+      <div class="card">
+       
+        <h3>On this page</h3>
+        <p>A simplified, text-only assistant built with keyword rules, so you can watch every step instead of just seeing the result.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pipeline" class="reveal alt">
+    <h2>The pipeline</h2>
+    <p class="lead">Type a command, or pick an example. Watch it move through each stage.</p>
+    <div class="inputrow">
+      <input id="cmd" placeholder="try: play some music">
+      <button id="go">Send</button>
+    </div>
+    <div id="examples"></div>
+
+    <div class="flow">
+      <div class="stage" id="st1">
+        <div class="num">1</div><h3>Listen</h3>
+        <p class="note">Text arrives. Real assistants turn speech into text first.</p>
+        <div class="out" id="out1"></div>
+      </div>
+      <div class="stage" id="st2">
+        <div class="num">2</div><h3>Tokenize</h3>
+        <p class="note">Lowercase, remove punctuation, split into words.</p>
+        <div class="out" id="out2"></div>
+      </div>
+      <div class="stage" id="st3">
+        <div class="num">3</div><h3>Understand</h3>
+        <p class="note">Each intent scores a point per matching keyword.</p>
+        <div class="out" id="out3"></div>
+      </div>
+      <div class="stage" id="st4">
+        <div class="num">4</div><h3>Decide</h3>
+        <p class="note">Pick the top score, or fall back if unsure.</p>
+        <div class="out" id="out4"></div>
+      </div>
+      <div class="stage" id="st5">
+        <div class="num">5</div><h3>Act and reply</h3>
+        <p class="note">Run the action and answer.</p>
+        <div class="out" id="out5"></div>
+      </div>
+    </div>
+    <div id="explain" class="explain">Send a command to see why the assistant chose what it did.</div>
+  </section>
+
+  <section id="break" class="reveal">
+    <h2>Break it</h2>
+    <p class="lead">Keyword assistants fail in predictable ways. Try each one, then read why it fails.</p>
+    <div class="cards" id="breakcards"></div>
+  </section>
+
+  <section id="teach" class="reveal alt">
+    <h2>Teach it</h2>
+    <p class="lead">Fix a failure by adding a keyword. Then go back up and try the command again.</p>
+    <div class="inputrow">
+      <input id="newword" placeholder="e.g. freezing">
+      <select id="newintent"></select>
+      <button id="addword">Teach</button>
+      <button id="resetwords" class="ghost">Reset</button>
+    </div>
+    <p id="teachmsg" class="explain"></p>
+    <div id="kwlists"></div>
+  </section>
+
+  <section id="modern" class="reveal">
+    <h2>Why modern assistants are different</h2>
+    <p class="lead">The page above uses fixed rules. Real assistants usually work differently.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Rule-based (this page)</h3>
+        <p>You write the keywords. It is easy to understand and predict, but it breaks on typos, new words and unusual phrasing.</p>
+      </div>
+      <div class="card">
+        <h3>Learned models</h3>
+        <p>Trained on huge amounts of examples, they pick up patterns instead of fixed lists. They handle varied phrasing better, but they can still be wrong and need far more data and computing power.</p>
+      </div>
+      <div class="card">
+        <h3>What real assistants add</h3>
+        <p>Typically a wake word, speech recognition, memory of the conversation and spoken replies, on top of the steps you just saw.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenge" class="reveal alt">
+    <h2>Challenges</h2>
+    <p class="lead">Use the pipeline to complete all four. <strong id="progress"></strong></p>
+    <div id="challenges"></div>
+  </section>
+
+  <footer>
+    <p>Fan-made educational project. Not affiliated with Marvel or Disney.</p>
+    <p>Built with plain HTML, CSS and JavaScript. Made by YOUR NAME.</p>
+  </footer>
+
+  <script src="orb.js"></script>
+  <script src="script.js"></script>
+  <script src="pipeline.js"></script>
+</body>
+</html>
